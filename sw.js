@@ -1,0 +1,4 @@
+const V = 'iskra-26c1cb69d8', F = ["./","assets/grandstander-latin-ext-wght-normal-CbHBOYCY.woff2","assets/grandstander-latin-wght-normal-CQwu0ja0.woff2","assets/grandstander-vietnamese-wght-normal-B5nfZGX5.woff2","assets/index-BMZKPlFs.css","assets/index-Cu2vF-0o.js","icon-180.png","icon-192.png","icon-512.png","icon.svg","manifest.json"];
+addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(F.map((f) => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())));
+addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('iskra-') && x !== V).map((x) => caches.delete(x)))).then(() => clients.claim())));
+addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; e.respondWith(caches.open(V).then((c) => (e.request.mode === 'navigate' ? c.match('./') : c.match(e.request))).then((r) => r || fetch(e.request))); });
